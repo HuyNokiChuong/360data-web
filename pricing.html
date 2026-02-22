@@ -1063,7 +1063,6 @@
             </ul>
             <div class="hero-actions">
               <a class="btn btn-primary" href="#modules">Explore Modules</a>
-              <a class="btn btn-secondary" href="#billing">Open Billing Engine</a>
             </div>
           </div>
 
@@ -1179,91 +1178,6 @@
       </div>
     </section>
 
-    <section id="billing" class="section">
-      <div class="container">
-        <section class="billing-shell reveal" data-anim="zoom">
-          <div class="billing-head">
-            <h2>Billing & License Engine</h2>
-            <p>
-              Keeps the current checkout flow for selling licenses by workspace, seat, and usage. The new UI simply
-              clarifies the pricing model to support both self-serve and sales-assisted motions.
-            </p>
-          </div>
-
-          <div class="pricing-controls">
-            <div class="segment" id="billing-cycle">
-              <button type="button" class="active" data-cycle="monthly">Monthly</button>
-              <button type="button" data-cycle="annual">Annual (15% off)</button>
-            </div>
-
-            <div class="api-input">
-              <input id="api-base-input" type="text" placeholder="Billing API base URL">
-              <button id="save-api-base" type="button">Save API</button>
-            </div>
-          </div>
-
-          <div class="workspace-box">
-            <div class="field-row">
-              <div class="field">
-                <label for="workspace-id">Workspace ID</label>
-                <input id="workspace-id" type="text" value="demo-workspace-01" placeholder="acme-prod">
-              </div>
-              <div class="field">
-                <label for="billing-email">Billing Email</label>
-                <input id="billing-email" type="email" value="billing@360data-solutions.com" placeholder="billing@company.com">
-              </div>
-            </div>
-            <p class="note">Checkout buttons below call Stripe subscription API for the selected plan.</p>
-            <div id="checkout-alert" class="alert" hidden></div>
-          </div>
-
-          <div class="plans-grid" id="pricing-plans">
-            <article class="plan" data-plan="starter">
-              <div class="plan-top">
-                <h3 class="plan-title">Starter</h3>
-                <span class="chip">Early Teams</span>
-              </div>
-              <div class="price"><span data-price>299</span><small>/month</small></div>
-              <p class="plan-desc">Platform fee + <strong data-seat-fee>25</strong> USD per seat.</p>
-              <ul class="feature-list" data-feature-list></ul>
-              <p class="note">Included usage: <strong data-events>2,000,000</strong> events / month</p>
-              <div class="checkout-form">
-                <button class="btn btn-ghost start-checkout" type="button">Start Starter Checkout</button>
-              </div>
-            </article>
-
-            <article class="plan popular" data-plan="growth">
-              <div class="plan-top">
-                <h3 class="plan-title">Growth</h3>
-                <span class="chip">Most Popular</span>
-              </div>
-              <div class="price"><span data-price>999</span><small>/month</small></div>
-              <p class="plan-desc">Platform fee + <strong data-seat-fee>39</strong> USD per seat.</p>
-              <ul class="feature-list" data-feature-list></ul>
-              <p class="note">Included usage: <strong data-events>10,000,000</strong> events / month</p>
-              <div class="checkout-form">
-                <button class="btn btn-primary start-checkout" type="button">Start Growth Checkout</button>
-              </div>
-            </article>
-
-            <article class="plan" data-plan="enterprise">
-              <div class="plan-top">
-                <h3 class="plan-title">Enterprise</h3>
-                <span class="chip">Regulated Scale</span>
-              </div>
-              <div class="price"><span data-price>3000</span><small>/month</small></div>
-              <p class="plan-desc">Platform fee + <strong data-seat-fee>59</strong> USD per seat.</p>
-              <ul class="feature-list" data-feature-list></ul>
-              <p class="note">Included usage: <strong data-events>50,000,000</strong> events / month</p>
-              <div class="checkout-form">
-                <button class="btn btn-ghost start-checkout" type="button">Start Enterprise Checkout</button>
-              </div>
-            </article>
-          </div>
-        </section>
-      </div>
-    </section>
-
     <section class="section">
       <div class="container">
         <div class="insight-grid">
@@ -1331,14 +1245,17 @@
     const alertBox = document.querySelector("#checkout-alert");
     const workspaceInput = document.querySelector("#workspace-id");
     const emailInput = document.querySelector("#billing-email");
+    const hasBillingUi = Boolean(apiBaseInput && saveApiButton && alertBox && workspaceInput && emailInput);
 
     function showAlert(text, isError = false) {
+      if (!hasBillingUi) return;
       alertBox.textContent = text;
       alertBox.hidden = false;
       alertBox.classList.toggle("error", isError);
     }
 
     function hideAlert() {
+      if (!hasBillingUi) return;
       alertBox.hidden = true;
       alertBox.textContent = "";
       alertBox.classList.remove("error");
@@ -1430,14 +1347,16 @@
       });
     });
 
-    saveApiButton.addEventListener("click", () => {
-      try {
-        SAAS.setApiBase(apiBaseInput.value);
-        showAlert(`API base set to ${SAAS.getApiBase()}`);
-      } catch (error) {
-        showAlert(error.message, true);
-      }
-    });
+    if (hasBillingUi) {
+      saveApiButton.addEventListener("click", () => {
+        try {
+          SAAS.setApiBase(apiBaseInput.value);
+          showAlert(`API base set to ${SAAS.getApiBase()}`);
+        } catch (error) {
+          showAlert(error.message, true);
+        }
+      });
+    }
 
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -1462,9 +1381,11 @@
         showAlert("Checkout was cancelled.", true);
       }
 
-      apiBaseInput.value = SAAS.getApiBase();
-      renderPlans();
-      loadPlansFromApi();
+      if (hasBillingUi) {
+        apiBaseInput.value = SAAS.getApiBase();
+        renderPlans();
+        loadPlansFromApi();
+      }
     })();
   </script>
 </body>
