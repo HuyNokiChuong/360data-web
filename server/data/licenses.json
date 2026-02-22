@@ -1,0 +1,21 @@
+{
+  "workspaces": {
+    "demo-workspace-01": {
+      "workspaceId": "demo-workspace-01",
+      "createdAt": "2026-02-13T18:51:15.648Z",
+      "eventsUsed": 123456,
+      "plan": "growth",
+      "status": "active",
+      "seats": 7,
+      "eventsIncluded": 10000000,
+      "currentPeriodStart": "2026-02-13T18:51:15.647Z",
+      "currentPeriodEnd": "2026-03-15T18:51:15.647Z",
+      "updatedAt": "2026-02-13T18:55:52.977Z"
+    }
+  },
+  "index": {
+    "byCustomerId": {},
+    "bySubscriptionId": {}
+  },
+  "processedEvents": []
+}

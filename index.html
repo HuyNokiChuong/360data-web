@@ -1,0 +1,1954 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>360data-solutions | Self-Service Analytics Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fff8f3;
+      --bg-soft: #fff3eb;
+      --panel: #ffffff;
+      --ink-900: #1e2939;
+      --ink-700: #364153;
+      --ink-500: #6a7282;
+      --line: #e7ddd7;
+      --brand: #fe6703;
+      --brand-dark: #d45500;
+      --accent: #632ff5;
+      --mint: #5720e1;
+      --shadow-lg: 0 24px 60px rgba(10, 35, 90, 0.12);
+      --shadow-md: 0 14px 34px rgba(19, 58, 130, 0.1);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Manrope", "Avenir Next", "Segoe UI", sans-serif;
+      color: var(--ink-900);
+      background:
+        radial-gradient(900px 420px at 10% -10%, rgba(254, 103, 3, 0.14), transparent 65%),
+        radial-gradient(820px 360px at 88% -8%, rgba(99, 47, 245, 0.12), transparent 66%),
+        var(--bg);
+      line-height: 1.58;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(56, 65, 83, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 65, 83, 0.08) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(180deg, rgba(255, 255, 255, 0.68), transparent 92%);
+      z-index: -1;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(30, 41, 57, 0.14);
+      background: rgba(255, 248, 243, 0.92);
+    }
+
+    .topbar-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink-900);
+      text-decoration: none;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(140deg, #fe6703, #632ff5);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .brand-mark svg {
+      width: 20px;
+      height: 20px;
+      stroke: #fff;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .menu a {
+      font-size: 0.95rem;
+      color: var(--ink-700);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .menu a:hover {
+      color: var(--ink-900);
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.24s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(132deg, var(--brand), var(--brand-dark));
+      box-shadow: 0 12px 28px rgba(254, 103, 3, 0.30);
+    }
+
+    .btn-secondary {
+      color: var(--brand-dark);
+      background: #fff;
+      border: 1px solid #d1d5dc;
+    }
+
+    .hero {
+      padding: 96px 0 76px;
+      min-height: min(920px, 88vh);
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: #060a12;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 160px;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(6, 10, 18, 0), rgba(255, 248, 243, 0.94) 76%, #fff8f3 100%);
+    }
+
+    .hero .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hero-bg-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.1);
+      opacity: 0.74;
+      filter: brightness(0.42) saturate(1.2) contrast(1.1);
+    }
+
+    .hero-video-tint {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(900px 520px at 14% 30%, rgba(248, 113, 41, 0.30), transparent 58%),
+        radial-gradient(980px 560px at 84% 22%, rgba(95, 63, 255, 0.32), transparent 63%),
+        linear-gradient(180deg, rgba(2, 6, 14, 0.78), rgba(3, 8, 16, 0.89) 52%, rgba(9, 14, 24, 0.78) 74%, rgba(255, 248, 243, 0.92) 100%);
+    }
+
+    .hero-video-noise {
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.04) 0,
+          rgba(255, 255, 255, 0.04) 1px,
+          transparent 1px,
+          transparent 4px
+        );
+      opacity: 0.2;
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(10, 16, 30, 0.58);
+      color: #d9dcff;
+      border: 1px solid rgba(180, 192, 255, 0.3);
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #fe8331, #fe6703);
+      box-shadow: 0 0 0 0 rgba(0, 185, 135, 0.45);
+      animation: pulse 2.6s infinite;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: "Space Grotesk", sans-serif;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 {
+      margin-top: 18px;
+      font-size: clamp(2rem, 4.9vw, 4rem);
+      line-height: 1.05;
+      max-width: 14ch;
+      color: #f3f6ff;
+      text-shadow: 0 16px 38px rgba(0, 0, 0, 0.42);
+    }
+
+    .hero h1 .grad {
+      background: linear-gradient(98deg, #fe6703 0%, #fe8331 45%, #632ff5 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 180% 180%;
+      animation: shimmer 7s ease-in-out infinite;
+    }
+
+    .hero p {
+      color: #d8dfef;
+      font-size: clamp(1rem, 1.85vw, 1.2rem);
+      margin: 16px 0 0;
+      max-width: 58ch;
+    }
+
+    .pillars {
+      margin: 22px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .pillars li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: #e1e6f2;
+      font-size: 0.97rem;
+    }
+
+    .pillars li::before {
+      content: "";
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      margin-top: 2px;
+      background:
+        radial-gradient(circle at 33% 32%, #fff 0 24%, transparent 27%),
+        linear-gradient(140deg, #fe8331, #632ff5);
+      box-shadow: 0 4px 12px rgba(33, 98, 255, 0.3);
+      flex: 0 0 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+
+    .hero .btn-primary {
+      box-shadow: 0 16px 34px rgba(254, 103, 3, 0.42);
+    }
+
+    .hero .btn-secondary {
+      color: #f2f6ff;
+      background: rgba(17, 24, 39, 0.58);
+      border: 1px solid rgba(172, 187, 218, 0.52);
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-visual {
+      position: relative;
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(180, 198, 235, 0.34);
+      background:
+        radial-gradient(circle at 16% 10%, rgba(37, 99, 255, 0.32), transparent 46%),
+        radial-gradient(circle at 88% 14%, rgba(0, 165, 216, 0.25), transparent 47%),
+        rgba(11, 18, 33, 0.52);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+      padding: 18px;
+      overflow: hidden;
+    }
+
+    .hero-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(130deg, rgba(255, 255, 255, 0.22), transparent 34% 72%, rgba(37, 99, 255, 0.14));
+    }
+
+    .cockpit {
+      position: relative;
+      z-index: 1;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(11, 19, 35, 0.84) 0%, rgba(13, 23, 42, 0.92) 100%);
+      border: 1px solid rgba(167, 186, 224, 0.3);
+      padding: 14px;
+    }
+
+    .cockpit-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .dots {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #7083aa;
+    }
+
+    .dots span:nth-child(1) {
+      background: #ff9e5f;
+    }
+
+    .dots span:nth-child(2) {
+      background: #632ff5;
+    }
+
+    .mock-label {
+      font-size: 0.82rem;
+      color: #d4dcec;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 6px;
+      align-items: end;
+      height: 156px;
+    }
+
+    .mini-bar {
+      border-radius: 6px 6px 4px 4px;
+      background: linear-gradient(180deg, #ff9e5f, #fe8331);
+      box-shadow: 0 9px 16px rgba(54, 106, 255, 0.2);
+      animation: bob 3.8s ease-in-out infinite;
+      animation-delay: calc(var(--idx) * 0.15s);
+      min-height: 12px;
+    }
+
+    .mini-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .mini-kpi {
+      border: 1px solid rgba(168, 188, 224, 0.28);
+      border-radius: 10px;
+      padding: 9px;
+      background: rgba(10, 18, 34, 0.8);
+    }
+
+    .mini-kpi strong {
+      display: block;
+      font-size: 0.97rem;
+      font-family: "Space Grotesk", sans-serif;
+      color: #f3f6ff;
+      margin-bottom: 2px;
+    }
+
+    .mini-kpi span {
+      color: #bac7e2;
+      font-size: 0.76rem;
+    }
+
+    .floating-note {
+      position: absolute;
+      right: 18px;
+      bottom: 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(166, 188, 229, 0.32);
+      background: rgba(10, 19, 35, 0.86);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.34);
+      padding: 10px 12px;
+      z-index: 2;
+      max-width: 215px;
+    }
+
+    .floating-note strong {
+      display: block;
+      font-size: 0.86rem;
+      color: #f2f6ff;
+      margin-bottom: 3px;
+    }
+
+    .floating-note p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: #c2cfe8;
+      line-height: 1.4;
+    }
+
+    .logo-cloud {
+      padding: 18px 0 34px;
+    }
+
+    .logo-cloud .label {
+      text-align: center;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #6a7282;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    .logo-row {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .logo-item {
+      border-radius: 12px;
+      border: 1px solid #e7ddd7;
+      background: linear-gradient(180deg, #fffdfb, #fff7f2);
+      color: #4a5565;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.83rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      display: grid;
+      place-items: center;
+      min-height: 46px;
+    }
+
+    .metrics-band {
+      padding: 12px 0 26px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .metric-box {
+      border-radius: 16px;
+      border: 1px solid #e7ddd7;
+      background: linear-gradient(170deg, #ffffff 0%, #fff7f2 100%);
+      box-shadow: 0 12px 26px rgba(30, 41, 57, 0.08);
+      padding: 16px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .metric-box::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 3px;
+      background: linear-gradient(90deg, #fe8331, #632ff5);
+      opacity: 0.8;
+    }
+
+    .metric-box:nth-child(2)::before {
+      background: linear-gradient(90deg, #632ff5, #5720e1);
+    }
+
+    .metric-box:nth-child(3)::before {
+      background: linear-gradient(90deg, #fe6703, #d45500);
+    }
+
+    .metric-box:nth-child(4)::before {
+      background: linear-gradient(90deg, #5720e1, #fe8331);
+    }
+
+    .metric-title {
+      color: #6a7282;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .metric-value {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+      line-height: 1;
+      margin-bottom: 6px;
+      display: block;
+      color: #1e2939;
+    }
+
+    .metric-note {
+      color: #4a5565;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    section {
+      padding: 58px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 830px;
+      margin: 0 auto 30px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.65rem, 3.7vw, 2.8rem);
+      line-height: 1.14;
+      margin-bottom: 11px;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--ink-700);
+      font-size: clamp(0.98rem, 1.6vw, 1.1rem);
+    }
+
+    .pipeline {
+      padding-top: 42px;
+    }
+
+    .module-showcase {
+      padding-top: 26px;
+    }
+
+    .module-home-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .module-home-card {
+      border-radius: 20px;
+      border: 1px solid #e7ddd7;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(254, 131, 49, 0.16), transparent 44%),
+        linear-gradient(170deg, #ffffff 0%, #fff8f3 100%);
+      box-shadow: var(--shadow-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .module-home-card.analytics {
+      background:
+        radial-gradient(circle at 24% 0%, rgba(99, 47, 245, 0.18), transparent 46%),
+        linear-gradient(170deg, #ffffff 0%, #f8f4ff 100%);
+    }
+
+    .module-home-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .module-home-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      border: 1px solid #ffd7bf;
+      background: #fff1e9;
+      color: #9a3200;
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-weight: 800;
+      padding: 6px 10px;
+    }
+
+    .module-home-card.analytics .module-home-badge {
+      border-color: #ddd5ff;
+      background: #f6f5ff;
+      color: #3d189a;
+    }
+
+    .module-home-card h3 {
+      font-size: clamp(1.45rem, 2.5vw, 2rem);
+      line-height: 1.15;
+      margin: 0;
+    }
+
+    .module-home-card p {
+      margin: 0;
+      color: #4a5565;
+      line-height: 1.55;
+      font-size: 0.95rem;
+    }
+
+    .module-home-tools {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .module-home-tools li {
+      color: #364153;
+      font-size: 0.88rem;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .module-home-tools li::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-top: 6px;
+      flex: 0 0 8px;
+      background: linear-gradient(180deg, #fe8331, #fe6703);
+    }
+
+    .module-home-card.analytics .module-home-tools li::before {
+      background: linear-gradient(180deg, #632ff5, #5720e1);
+    }
+
+    .module-meter {
+      margin-top: 8px;
+      display: grid;
+      gap: 9px;
+    }
+
+    .meter-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: #4a5565;
+      font-weight: 600;
+    }
+
+    .meter-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #eadfd8;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #fe8331, #fe6703);
+      transition: width 1.2s cubic-bezier(0.2, 0.85, 0.2, 1);
+    }
+
+    .module-home-card.analytics .meter-fill {
+      background: linear-gradient(90deg, #632ff5, #5720e1);
+    }
+
+    .module-home-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+    }
+
+    .btn-analytics {
+      color: #fff;
+      background: linear-gradient(132deg, #632ff5, #5720e1);
+      box-shadow: 0 12px 26px rgba(99, 47, 245, 0.28);
+    }
+
+    .pipeline-wrap {
+      position: relative;
+      margin-top: 34px;
+    }
+
+    .connector {
+      position: absolute;
+      left: 9%;
+      right: 9%;
+      top: 132px;
+      height: 3px;
+      background: linear-gradient(90deg, #fe8331, #632ff5, #5720e1);
+      opacity: 0.35;
+      border-radius: 999px;
+    }
+
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stage {
+      border-radius: var(--radius-lg);
+      border: 1px solid #eadfd8;
+      background: var(--panel);
+      box-shadow: var(--shadow-md);
+      padding: 22px 18px 18px;
+      min-height: 276px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .stage:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 38px rgba(22, 60, 125, 0.15);
+    }
+
+    .stage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .stage-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      border: 1px solid #e7ddd7;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(160deg, #fff8f3, #fff3eb);
+    }
+
+    .stage-icon svg {
+      width: 34px;
+      height: 34px;
+      stroke: #3d189a;
+      stroke-width: 1.9;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .ai-chip {
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #3d189a;
+      background: #fff3eb;
+      border: 1px solid #ddd5ff;
+    }
+
+    .stage h3 {
+      font-size: 1.18rem;
+      line-height: 1.2;
+    }
+
+    .stage p {
+      margin: 0;
+      color: #4a5565;
+      font-size: 0.96rem;
+    }
+
+    .stage ul {
+      margin: auto 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .stage li {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      color: #364153;
+      font-size: 0.85rem;
+    }
+
+    .stage li::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #fe8331, #632ff5);
+      margin-top: 6px;
+      flex: 0 0 8px;
+    }
+
+    .feature-stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .feature-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+      border-radius: 22px;
+      border: 1px solid #e7ddd7;
+      background: #fff;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .feature-row:nth-child(2) {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .feature-copy {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 13px;
+    }
+
+    .feature-badge {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      border-radius: 999px;
+      background: #fff3eb;
+      border: 1px solid #ddd5ff;
+      color: #3d189a;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 11px;
+    }
+
+    .feature-copy h3 {
+      font-size: clamp(1.35rem, 2vw, 1.75rem);
+      line-height: 1.2;
+    }
+
+    .feature-copy p {
+      margin: 0;
+      color: #4a5565;
+      font-size: 0.97rem;
+    }
+
+    .feature-copy a {
+      color: #3d189a;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      width: fit-content;
+    }
+
+    .feature-copy a:hover {
+      text-decoration: underline;
+    }
+
+    .feature-visual {
+      border-left: 1px solid #e7ddd7;
+      background:
+        radial-gradient(460px 280px at 12% 10%, rgba(45, 112, 255, 0.2), transparent 58%),
+        radial-gradient(460px 250px at 86% 8%, rgba(0, 165, 216, 0.2), transparent 56%),
+        linear-gradient(165deg, #fff8f3 0%, #fff3eb 100%);
+      padding: 22px;
+      display: grid;
+      place-items: center;
+      min-height: 258px;
+    }
+
+    .visual-card {
+      width: min(100%, 390px);
+      border-radius: 16px;
+      border: 1px solid #e7ddd7;
+      background: #fff;
+      box-shadow: 0 14px 30px rgba(18, 60, 132, 0.12);
+      overflow: hidden;
+    }
+
+    .visual-head {
+      padding: 12px 13px;
+      border-bottom: 1px solid #eadfd8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: #4a5565;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .visual-body {
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .line {
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #eadfd8, #fff3eb);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .line::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: calc(var(--w, 80) * 1%);
+      background: linear-gradient(90deg, #fe8331, #632ff5);
+      border-radius: inherit;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 1.05s cubic-bezier(0.2, 0.85, 0.2, 1);
+    }
+
+    .reveal.show .line::after {
+      transform: scaleX(1);
+    }
+
+    .cards3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .execution {
+      padding-top: 12px;
+    }
+
+    .execution-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .timeline {
+      border-radius: 20px;
+      border: 1px solid #e7ddd7;
+      background: #fff;
+      box-shadow: var(--shadow-md);
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 34px;
+      top: 26px;
+      bottom: 26px;
+      width: 2px;
+      background: linear-gradient(180deg, #fe8331, #632ff5);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 1s ease;
+    }
+
+    .timeline.show::before {
+      transform: scaleY(1);
+    }
+
+    .timeline-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      margin-top: 3px;
+      background: linear-gradient(180deg, #fe8331, #632ff5);
+      box-shadow: 0 0 0 4px #fff3eb;
+      z-index: 1;
+      position: relative;
+    }
+
+    .timeline-item h4 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+      color: #1e2939;
+    }
+
+    .timeline-item p {
+      margin: 0;
+      color: #4a5565;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .info-panel {
+      border-radius: 20px;
+      border: 1px solid #e7ddd7;
+      background: linear-gradient(165deg, #ffffff 0%, #fff8f3 100%);
+      box-shadow: var(--shadow-md);
+      padding: 20px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .signal-card {
+      border: 1px solid #eadfd8;
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px;
+      display: grid;
+      gap: 5px;
+    }
+
+    .signal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .signal-head strong {
+      font-size: 0.92rem;
+      color: #1e2939;
+    }
+
+    .signal-head span {
+      font-size: 0.74rem;
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      background: #fff1e9;
+      color: #9a3200;
+      border: 1px solid #ffd7bf;
+    }
+
+    .signal-card p {
+      margin: 0;
+      color: #4a5565;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    .quote-card {
+      border-radius: 16px;
+      border: 1px solid #e7ddd7;
+      background: #fff;
+      box-shadow: 0 10px 26px rgba(13, 39, 94, 0.08);
+      padding: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .quote-tag {
+      display: inline-flex;
+      width: fit-content;
+      border-radius: 999px;
+      border: 1px solid #ddd5ff;
+      background: #fff3eb;
+      color: #3d189a;
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 5px 10px;
+    }
+
+    .quote-title {
+      margin: 0;
+      font-size: 1.08rem;
+      line-height: 1.25;
+      color: #1e2939;
+    }
+
+    .quote-summary {
+      margin: 0;
+      font-size: 0.91rem;
+      color: #3f4d61;
+      line-height: 1.5;
+    }
+
+    .quote-kpi-list {
+      margin: 2px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .quote-kpi-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 1px dashed #eadfd8;
+      padding-top: 8px;
+      font-size: 0.82rem;
+      color: #4a5565;
+    }
+
+    .quote-kpi-list strong {
+      color: #1e2939;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .quote-meta {
+      margin-top: 2px;
+      border-top: 1px solid #eadfd8;
+      padding-top: 10px;
+    }
+
+    .quote-meta strong {
+      display: block;
+      font-size: 0.88rem;
+      color: #3d189a;
+    }
+
+    .quote-meta span {
+      color: #6a7282;
+      font-size: 0.8rem;
+    }
+
+    .cta {
+      padding: 50px 0 74px;
+    }
+
+    .cta-box {
+      border-radius: 26px;
+      border: 1px solid #e7ddd7;
+      background:
+        radial-gradient(760px 260px at 11% 2%, rgba(38, 101, 255, 0.24), transparent 57%),
+        radial-gradient(760px 260px at 92% 8%, rgba(0, 165, 216, 0.22), transparent 59%),
+        #ffffff;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      padding: 42px 24px;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(1.7rem, 3.8vw, 2.8rem);
+      margin-bottom: 10px;
+    }
+
+    .cta-box p {
+      max-width: 640px;
+      margin: 0 auto;
+      color: #4a5565;
+      font-size: 1rem;
+    }
+
+    .cta-actions {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer {
+      border-top: 1px solid #e7ddd7;
+      padding: 26px 0 40px;
+      color: #6a7282;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition-delay: var(--delay, 0ms);
+    }
+
+    .reveal[data-anim="left"] {
+      transform: translateX(-32px);
+    }
+
+    .reveal[data-anim="right"] {
+      transform: translateX(32px);
+    }
+
+    .reveal[data-anim="zoom"] {
+      transform: scale(0.93);
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .reveal.show .meter-fill {
+      width: calc(var(--value, 70) * 1%);
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(0, 185, 135, 0.42); }
+      70% { box-shadow: 0 0 0 11px rgba(0, 185, 135, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 185, 135, 0); }
+    }
+
+    @media (max-width: 1080px) {
+      .hero-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .pipeline-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .module-home-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .execution-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .connector {
+        display: none;
+      }
+
+      .feature-row {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-visual {
+        border-left: 0;
+        border-top: 1px solid #e7ddd7;
+      }
+
+      .cards3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .container {
+        width: min(var(--max), calc(100% - 28px));
+      }
+
+      .menu {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 48px;
+        min-height: auto;
+      }
+
+      .hero-bg-video {
+        opacity: 0.56;
+        filter: brightness(0.36) saturate(1.06) contrast(1.06);
+      }
+
+      .hero-actions {
+        width: 100%;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .logo-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .pipeline-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stage {
+        min-height: unset;
+      }
+
+      .mini-kpis {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .hero-bg-video {
+        display: none;
+      }
+
+      .hero-video-noise {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 7h16M4 12h12M4 17h9"></path>
+          </svg>
+        </span>
+        360data-solutions
+      </a>
+
+      <nav class="menu" aria-label="Primary">
+        <a href="#pipeline">Pipeline</a>
+        <a href="#modules">Modules</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#stories">Customer Stories</a>
+        <a href="/pricing.html">Pricing</a>
+        <a href="/security.html">Security</a>
+        <a href="/terms.html">Terms</a>
+        <a class="btn btn-primary" href="/pricing.html">Book a Demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-media" aria-hidden="true">
+        <video class="hero-bg-video" autoplay muted loop playsinline preload="auto">
+          <source src="/assets/hero-tech-bg.mp4" type="video/mp4">
+          <source src="https://videos.pexels.com/video-files/11274341/11274341-uhd_3840_2160_25fps.mp4" type="video/mp4">
+        </video>
+        <div class="hero-video-tint"></div>
+        <div class="hero-video-noise"></div>
+      </div>
+      <div class="container hero-layout">
+        <div class="reveal show" data-anim="left">
+          <span class="eyebrow">Live Data Operations</span>
+          <h1>Self-service analytics, <span class="grad">with enterprise rigor</span></h1>
+          <p>
+            We turn your existing data pipeline into a reliable decision system. One semantic layer, reusable metrics,
+            AI-assisted exploration, and dashboards leaders can trust.
+          </p>
+          <ul class="pillars">
+            <li>Define analytics logic once, reuse in every report and every team.</li>
+            <li>Ship models and dashboards using code with review and version control.</li>
+            <li>Enable non-technical teams to self-serve data with governed AI.</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/pricing.html">Start Free Trial</a>
+            <a class="btn btn-secondary" href="#capabilities">Watch Walkthrough</a>
+          </div>
+        </div>
+
+        <aside class="hero-visual reveal" data-anim="right">
+          <div class="cockpit">
+            <div class="cockpit-head">
+              <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="mock-label">Executive Throughput</span>
+            </div>
+
+            <div class="mini-grid" aria-hidden="true">
+              <span class="mini-bar" style="height: 34%; --idx: 0"></span>
+              <span class="mini-bar" style="height: 40%; --idx: 1"></span>
+              <span class="mini-bar" style="height: 56%; --idx: 2"></span>
+              <span class="mini-bar" style="height: 48%; --idx: 3"></span>
+              <span class="mini-bar" style="height: 60%; --idx: 4"></span>
+              <span class="mini-bar" style="height: 68%; --idx: 5"></span>
+              <span class="mini-bar" style="height: 74%; --idx: 6"></span>
+              <span class="mini-bar" style="height: 81%; --idx: 7"></span>
+              <span class="mini-bar" style="height: 76%; --idx: 8"></span>
+              <span class="mini-bar" style="height: 88%; --idx: 9"></span>
+              <span class="mini-bar" style="height: 92%; --idx: 10"></span>
+              <span class="mini-bar" style="height: 99%; --idx: 11"></span>
+            </div>
+
+            <div class="mini-kpis">
+              <div class="mini-kpi"><strong>12.6M</strong><span>Rows validated / hour</span></div>
+              <div class="mini-kpi"><strong>214ms</strong><span>Transform latency</span></div>
+              <div class="mini-kpi"><strong>+18.4%</strong><span>Forecast uplift</span></div>
+            </div>
+          </div>
+
+          <div class="floating-note">
+            <strong>AI Insight Trigger</strong>
+            <p>North region demand anomaly detected. Suggested action generated with confidence score.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="pipeline" id="pipeline">
+      <div class="container">
+        <header class="section-head reveal" data-anim="up">
+          <h2>End-to-end intelligent pipeline, clearly mapped</h2>
+          <p>
+            Same four-layer structure you showed, now presented as a crisp operating model for leadership and execution.
+          </p>
+        </header>
+
+        <div class="pipeline-wrap">
+          <span class="connector" aria-hidden="true"></span>
+          <div class="pipeline-grid">
+            <article class="stage reveal" data-anim="left" style="--delay: 10ms;">
+              <div class="stage-top">
+                <span class="stage-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <ellipse cx="12" cy="6.5" rx="6.5" ry="3"></ellipse>
+                    <path d="M5.5 6.5v10c0 1.8 2.9 3 6.5 3s6.5-1.2 6.5-3v-10"></path>
+                    <path d="M5.5 11.5c0 1.8 2.9 3 6.5 3s6.5-1.2 6.5-3"></path>
+                  </svg>
+                </span>
+                <span class="ai-chip">AI</span>
+              </div>
+              <h3>Intelligent Ingestion</h3>
+              <p>Auto-detect source changes and schema drift before data quality breaks downstream reports.</p>
+              <ul>
+                <li>Connect CRM, ERP, product, and IoT data streams</li>
+                <li>Detect anomalies at ingestion checkpoint</li>
+              </ul>
+            </article>
+
+            <article class="stage reveal" data-anim="left" style="--delay: 90ms;">
+              <div class="stage-top">
+                <span class="stage-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <rect x="4.5" y="5" width="15" height="5.5" rx="1.8"></rect>
+                    <rect x="4.5" y="13.5" width="15" height="5.5" rx="1.8"></rect>
+                    <path d="M8 7.75h.01M8 16.25h.01"></path>
+                  </svg>
+                </span>
+                <span class="ai-chip">AI</span>
+              </div>
+              <h3>Smart Processing</h3>
+              <p>Transform, clean, and normalize with reusable analytics logic and controlled deployments.</p>
+              <ul>
+                <li>Governed data contracts for every model</li>
+                <li>Version control and review before release</li>
+              </ul>
+            </article>
+
+            <article class="stage reveal" data-anim="right" style="--delay: 170ms;">
+              <div class="stage-top">
+                <span class="stage-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M9 5a3 3 0 0 0-3 3v1.2A3.8 3.8 0 0 0 3.8 13a3.8 3.8 0 0 0 2.2 3.4V17a3 3 0 0 0 3 3"></path>
+                    <path d="M15 5a3 3 0 0 1 3 3v1.2a3.8 3.8 0 0 1 2.2 3.8 3.8 3.8 0 0 1-2.2 3.4V17a3 3 0 0 1-3 3"></path>
+                    <path d="M9 8.5h6M9 15.5h6M12 8.5v7"></path>
+                  </svg>
+                </span>
+                <span class="ai-chip">AI</span>
+              </div>
+              <h3>Deep Analysis</h3>
+              <p>Predictive and behavioral models surface opportunities and risks ahead of operational impact.</p>
+              <ul>
+                <li>Forecast and anomaly detection at entity level</li>
+                <li>Confidence score and explainability included</li>
+              </ul>
+            </article>
+
+            <article class="stage reveal" data-anim="right" style="--delay: 250ms;">
+              <div class="stage-top">
+                <span class="stage-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <rect x="4.2" y="4.2" width="5.2" height="5.2" rx="1.2"></rect>
+                    <rect x="14.6" y="4.2" width="5.2" height="5.2" rx="1.2"></rect>
+                    <rect x="4.2" y="14.6" width="5.2" height="5.2" rx="1.2"></rect>
+                    <rect x="14.6" y="14.6" width="5.2" height="5.2" rx="1.2"></rect>
+                  </svg>
+                </span>
+                <span class="ai-chip">AI</span>
+              </div>
+              <h3>Actionable Insights</h3>
+              <p>Decision-ready dashboards and natural language analysis for every function in the business.</p>
+              <ul>
+                <li>Self-serve reporting without SQL for business users</li>
+                <li>Real-time alerts tied to KPIs and revenue targets</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="module-showcase" id="modules">
+      <div class="container">
+        <header class="section-head reveal" data-anim="up">
+          <h2>Two Product Modules, One Unified Operating Model</h2>
+          <p>
+            The architecture separates Data Processing and Analytics so each team can scale independently while sharing one governance layer.
+          </p>
+        </header>
+        <div class="module-home-grid">
+          <article class="module-home-card reveal" data-anim="left" style="--delay: 30ms;">
+            <div class="module-home-head">
+              <span class="module-home-badge">Module 01</span>
+            </div>
+            <h3>Data Processing</h3>
+            <p>
+              Handles ingestion, orchestration, transformation, and quality control across the full path from source to semantic layer.
+            </p>
+            <ul class="module-home-tools">
+              <li>Source connectors + schema drift handling</li>
+              <li>Job orchestration with retry policy</li>
+              <li>Data quality tests and anomaly alerting</li>
+            </ul>
+            <div class="module-meter">
+              <div>
+                <div class="meter-row"><span>Pipeline Reliability</span><span>99.2%</span></div>
+                <div class="meter-track"><span class="meter-fill" style="--value: 99.2;"></span></div>
+              </div>
+              <div>
+                <div class="meter-row"><span>Schema Validation</span><span>96.8%</span></div>
+                <div class="meter-track"><span class="meter-fill" style="--value: 96.8;"></span></div>
+              </div>
+            </div>
+            <div class="module-home-actions">
+              <a class="btn btn-primary" href="/index.html#execution">Open Data Processing Tools</a>
+            </div>
+          </article>
+
+          <article class="module-home-card analytics reveal" data-anim="right" style="--delay: 120ms;">
+            <div class="module-home-head">
+              <span class="module-home-badge">Module 02</span>
+            </div>
+            <h3>Analytics</h3>
+            <p>
+              Focuses on semantic metrics, dashboards, KPI drill-down, and insight delivery for leadership and business teams.
+            </p>
+            <ul class="module-home-tools">
+              <li>Reusable business metrics and logic</li>
+              <li>Interactive dashboard and sharing workflow</li>
+              <li>AI-assisted exploration with traceability</li>
+            </ul>
+            <div class="module-meter">
+              <div>
+                <div class="meter-row"><span>Dashboard Adoption</span><span>87%</span></div>
+                <div class="meter-track"><span class="meter-fill" style="--value: 87;"></span></div>
+              </div>
+              <div>
+                <div class="meter-row"><span>Insight Accuracy</span><span>94.3%</span></div>
+                <div class="meter-track"><span class="meter-fill" style="--value: 94.3;"></span></div>
+              </div>
+            </div>
+            <div class="module-home-actions">
+              <a class="btn btn-analytics" href="/index.html#capabilities">Open Analytics Tools</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="capabilities">
+      <div class="container">
+        <header class="section-head reveal" data-anim="up">
+          <h2>Reliable analytics with composable semantic layer</h2>
+          <p>Built in the style of modern BI leaders: reusable logic, analytics-as-code, and governed self-service.</p>
+        </header>
+
+        <div class="feature-stack">
+          <article class="feature-row reveal" data-anim="left" style="--delay: 30ms;">
+            <div class="feature-copy">
+              <span class="feature-badge">Semantic Modeling Layer</span>
+              <h3>Define analytics logic once in one central place</h3>
+              <p>
+                Keep dimensions, metrics, and business logic in a reusable model. Update once and automatically propagate
+                across all dashboards and reports.
+              </p>
+              <a href="#">Learn more about reusable metrics</a>
+            </div>
+            <div class="feature-visual">
+              <div class="visual-card">
+                <div class="visual-head"><span>Metric Registry</span><span>Synced</span></div>
+                <div class="visual-body">
+                  <div class="line" style="--w: 92"></div>
+                  <div class="line" style="--w: 78"></div>
+                  <div class="line" style="--w: 65"></div>
+                  <div class="line" style="--w: 88"></div>
+                  <div class="line" style="--w: 71"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature-row reveal" data-anim="right" style="--delay: 80ms;">
+            <div class="feature-copy">
+              <span class="feature-badge">Analytics As Code</span>
+              <h3>Build models, reports, and dashboards with DevOps workflow</h3>
+              <p>
+                Analysts ship with Git, code review, and release discipline. Manage your BI system the same way your
+                engineering team manages software.
+              </p>
+              <a href="#">Explore code-first workflow</a>
+            </div>
+            <div class="feature-visual">
+              <div class="visual-card">
+                <div class="visual-head"><span>Review Pipeline</span><span>Passed</span></div>
+                <div class="visual-body">
+                  <div class="line" style="--w: 96"></div>
+                  <div class="line" style="--w: 84"></div>
+                  <div class="line" style="--w: 90"></div>
+                  <div class="line" style="--w: 76"></div>
+                  <div class="line" style="--w: 68"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature-row reveal" data-anim="left" style="--delay: 120ms;">
+            <div class="feature-copy">
+              <span class="feature-badge">AI-Assisted Self-Service</span>
+              <h3>Let business users explore data with confidence</h3>
+              <p>
+                Curated datasets and transparent AI answers help non-technical teams ask complex questions and get
+                reliable, verifiable insights.
+              </p>
+              <a href="#">See governed AI in action</a>
+            </div>
+            <div class="feature-visual">
+              <div class="visual-card">
+                <div class="visual-head"><span>AI Insight Mode</span><span>Traceable</span></div>
+                <div class="visual-body">
+                  <div class="line" style="--w: 89"></div>
+                  <div class="line" style="--w: 75"></div>
+                  <div class="line" style="--w: 81"></div>
+                  <div class="line" style="--w: 70"></div>
+                  <div class="line" style="--w: 93"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="execution" id="execution">
+      <div class="container">
+        <header class="section-head reveal" data-anim="up">
+          <h2>Execution Roadmap and Live Signal Feed</h2>
+          <p>
+            Provides a clear implementation path from data foundation to decision automation while tracking operational alerts in real time.
+          </p>
+        </header>
+        <div class="execution-grid">
+          <article class="timeline reveal" data-anim="left">
+            <div class="timeline-item reveal" style="--delay: 40ms;" data-anim="left">
+              <span class="timeline-dot"></span>
+              <div>
+                <h4>Phase 01: Data Foundation</h4>
+                <p>Standardize source mapping, contracts, and quality baselines across every domain.</p>
+              </div>
+            </div>
+            <div class="timeline-item reveal" style="--delay: 110ms;" data-anim="left">
+              <span class="timeline-dot"></span>
+              <div>
+                <h4>Phase 02: Model Standardization</h4>
+                <p>Define semantic metrics and version business logic by team.</p>
+              </div>
+            </div>
+            <div class="timeline-item reveal" style="--delay: 180ms;" data-anim="left">
+              <span class="timeline-dot"></span>
+              <div>
+                <h4>Phase 03: Insight Acceleration</h4>
+                <p>Enable AI query and dashboard workflows for operations, finance, and commercial teams.</p>
+              </div>
+            </div>
+            <div class="timeline-item reveal" style="--delay: 250ms;" data-anim="left">
+              <span class="timeline-dot"></span>
+              <div>
+                <h4>Phase 04: Decision Automation</h4>
+                <p>Connect KPI alerts to action playbooks for fast, threshold-based response.</p>
+              </div>
+            </div>
+          </article>
+
+          <aside class="info-panel reveal" data-anim="right" style="--delay: 80ms;">
+            <article class="signal-card reveal" data-anim="right" style="--delay: 110ms;">
+              <div class="signal-head">
+                <strong>Revenue Anomaly (North Zone)</strong>
+                <span>High</span>
+              </div>
+              <p>Detected deviation +8.4% vs 7-day baseline. Suggested action generated for sales ops.</p>
+            </article>
+            <article class="signal-card reveal" data-anim="right" style="--delay: 170ms;">
+              <div class="signal-head">
+                <strong>Pipeline Health (Marketing ETL)</strong>
+                <span>Medium</span>
+              </div>
+              <p>2 delayed jobs over the last hour. Auto-retry completed, monitoring for recurrence.</p>
+            </article>
+            <article class="signal-card reveal" data-anim="right" style="--delay: 230ms;">
+              <div class="signal-head">
+                <strong>Forecast Drift (Inventory)</strong>
+                <span>Info</span>
+              </div>
+              <p>Model confidence dropped from 95% to 91%. Retraining window scheduled tonight.</p>
+            </article>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="stories">
+      <div class="container">
+        <header class="section-head reveal" data-anim="up">
+          <h2>Proven business impact from production deployments</h2>
+          <p>Representative outcomes from 360data-solutions customers in the first 90-120 days after go-live.</p>
+        </header>
+
+        <div class="cards3">
+          <article class="quote-card reveal" data-anim="left" style="--delay: 40ms;">
+            <span class="quote-tag">Retail Operations</span>
+            <h3 class="quote-title">Atlas Commerce</h3>
+            <p class="quote-summary">Unified semantic metrics reduced reconciliation work and accelerated executive reporting cadence.</p>
+            <ul class="quote-kpi-list">
+              <li><span>Report consistency</span><strong>68% to 98%</strong></li>
+              <li><span>Monthly close cycle</span><strong>11 days to 4 days</strong></li>
+              <li><span>Ad-hoc analyst tickets</span><strong>-42%</strong></li>
+            </ul>
+            <div class="quote-meta">
+              <strong>Head of Data Platform</strong>
+              <span>Atlas Commerce Group</span>
+            </div>
+          </article>
+          <article class="quote-card reveal" data-anim="up" style="--delay: 90ms;">
+            <span class="quote-tag">Supply Chain</span>
+            <h3 class="quote-title">Nova Logistics</h3>
+            <p class="quote-summary">Standardized model contracts enabled repeatable rollout across markets with the same governance baseline.</p>
+            <ul class="quote-kpi-list">
+              <li><span>Market onboarding</span><strong>5 weeks to 8 days</strong></li>
+              <li><span>SLA breach incidents</span><strong>-37%</strong></li>
+              <li><span>Forecast accuracy</span><strong>+14 pts</strong></li>
+            </ul>
+            <div class="quote-meta">
+              <strong>Director of Insights Engineering</strong>
+              <span>Nova Logistics Network</span>
+            </div>
+          </article>
+          <article class="quote-card reveal" data-anim="right" style="--delay: 140ms;">
+            <span class="quote-tag">Financial Services</span>
+            <h3 class="quote-title">Helios Group</h3>
+            <p class="quote-summary">Governed self-service analytics expanded business access while keeping audit and control requirements intact.</p>
+            <ul class="quote-kpi-list">
+              <li><span>Self-serve adoption</span><strong>23% to 79%</strong></li>
+              <li><span>Audit evidence prep</span><strong>3 days to 4 hours</strong></li>
+              <li><span>Decision cycle time</span><strong>-31%</strong></li>
+            </ul>
+            <div class="quote-meta">
+              <strong>VP Strategy and Analytics</strong>
+              <span>Helios Group Holdings</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="cta">
+      <div class="container">
+        <div class="cta-box reveal" data-anim="zoom">
+          <h2>Transform your data journey with 360data-solutions</h2>
+          <p>
+            Build a company where every team can self-serve data with confidence, while leadership keeps enterprise-grade
+            governance, consistency, and performance.
+          </p>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="/pricing.html">Book a Demo</a>
+            <a class="btn btn-secondary" href="/security.html">Review Security</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">360data-solutions · Self-service analytics platform for data-driven companies</div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll(".reveal").forEach((el) => {
+      if (!el.classList.contains("show")) {
+        observer.observe(el);
+      }
+    });
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function animateCount(el) {
+      const target = Number(el.dataset.target || 0);
+      const decimals = Number(el.dataset.decimals || 0);
+      const suffix = el.dataset.suffix || "";
+      const duration = Number(el.dataset.duration || 1400);
+      const start = performance.now();
+
+      if (prefersReducedMotion) {
+        el.textContent = target.toFixed(decimals) + suffix;
+        return;
+      }
+
+      const step = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = target * eased;
+        el.textContent = current.toFixed(decimals) + suffix;
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        }
+      };
+
+      requestAnimationFrame(step);
+    }
+
+    const countObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateCount(entry.target);
+          countObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.55 });
+
+    document.querySelectorAll(".count-up").forEach((el) => {
+      countObserver.observe(el);
+    });
+  </script>
+</body>
+</html>

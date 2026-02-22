@@ -1,0 +1,17 @@
+{
+  "name": "360data-solutions-saas-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "stripe": "^16.12.0",
+    "zod": "^3.24.1"
+  }
+}

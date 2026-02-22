@@ -1,0 +1,1471 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>360data-solutions | Product Modules & Licensing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3f5f2;
+      --surface: #fbfcfa;
+      --surface-strong: #ffffff;
+      --ink-900: #14211d;
+      --ink-700: #33443f;
+      --ink-500: #5e6c68;
+      --line: #d2ded8;
+      --brand: #ea580c;
+      --brand-deep: #b64100;
+      --teal: #0d9488;
+      --teal-deep: #0f766e;
+      --sky: #2563eb;
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --max: 1220px;
+      --shadow-lg: 0 24px 58px rgba(20, 33, 29, 0.14);
+      --shadow-md: 0 14px 28px rgba(20, 33, 29, 0.1);
+      --shadow-sm: 0 8px 16px rgba(20, 33, 29, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Manrope", "Segoe UI", sans-serif;
+      color: var(--ink-900);
+      background:
+        radial-gradient(920px 520px at 5% -8%, rgba(13, 148, 136, 0.14), transparent 62%),
+        radial-gradient(980px 480px at 95% -10%, rgba(234, 88, 12, 0.14), transparent 64%),
+        var(--bg);
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(134, 154, 147, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(134, 154, 147, 0.1) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: linear-gradient(180deg, rgba(255, 255, 255, 0.72), transparent 88%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 44px));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(10px);
+      background: rgba(243, 245, 242, 0.92);
+      border-bottom: 1px solid rgba(95, 117, 109, 0.26);
+    }
+
+    .header-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: linear-gradient(135deg, var(--brand), var(--teal));
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.44);
+    }
+
+    .brand-mark svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .menu a {
+      color: var(--ink-700);
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .menu a:hover {
+      color: var(--ink-900);
+    }
+
+    .menu .demo-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 9px 16px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--brand), var(--brand-deep));
+      box-shadow: 0 10px 24px rgba(234, 88, 12, 0.3);
+    }
+
+    .hero {
+      padding: 60px 0 32px;
+    }
+
+    .hero-shell {
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(700px 240px at 10% -10%, rgba(13, 148, 136, 0.16), transparent 66%),
+        radial-gradient(620px 240px at 95% -20%, rgba(234, 88, 12, 0.15), transparent 70%),
+        var(--surface-strong);
+      box-shadow: var(--shadow-lg);
+      padding: 32px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 24px;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-shell::after {
+      content: "";
+      position: absolute;
+      right: -120px;
+      top: -120px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.18), transparent 66%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 8px 14px;
+      background: #e8faf6;
+      color: #0f766e;
+      border: 1px solid #b9ece3;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 800;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #14b8a6, #0d9488);
+      box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.44);
+      animation: pulse 2.3s infinite;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      margin: 0;
+      font-family: "Space Grotesk", sans-serif;
+      letter-spacing: -0.02em;
+      line-height: 1.14;
+    }
+
+    .hero h1 {
+      margin-top: 14px;
+      font-size: clamp(2rem, 4.5vw, 4rem);
+      max-width: 15ch;
+    }
+
+    .hero h1 .gradient {
+      background: linear-gradient(90deg, var(--teal), var(--sky), var(--brand));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      margin: 14px 0 0;
+      max-width: 66ch;
+      color: var(--ink-700);
+      font-size: clamp(1rem, 1.5vw, 1.14rem);
+    }
+
+    .hero-bullets {
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      max-width: 64ch;
+    }
+
+    .hero-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      color: #2f433e;
+      font-size: 0.95rem;
+    }
+
+    .hero-bullets li::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      margin-top: 6px;
+      border-radius: 50%;
+      flex: 0 0 9px;
+      background: linear-gradient(180deg, var(--brand), #fb923c);
+      box-shadow: 0 0 10px rgba(234, 88, 12, 0.32);
+    }
+
+    .hero-actions {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      transition: transform 0.2s ease, box-shadow 0.22s ease;
+      text-align: center;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--brand), var(--brand-deep));
+      color: #fff;
+      box-shadow: 0 12px 26px rgba(234, 88, 12, 0.3);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--teal-deep);
+      border: 1px solid #b9d5cf;
+    }
+
+    .hero-panel {
+      border-radius: 22px;
+      border: 1px solid #cfded9;
+      background: linear-gradient(160deg, #f9fdfb 0%, #eff6f3 100%);
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      gap: 13px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 84% 18%, rgba(37, 99, 235, 0.12), transparent 44%);
+      pointer-events: none;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .panel-head strong {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.94rem;
+      letter-spacing: 0.02em;
+    }
+
+    .live-pill {
+      border-radius: 999px;
+      border: 1px solid #bfd8d2;
+      background: #e8faf6;
+      color: #0f766e;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 5px 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .flow-map {
+      border-radius: 16px;
+      border: 1px solid #cfe0db;
+      background: #fff;
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .flow-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      align-items: center;
+    }
+
+    .flow-node {
+      border-radius: 11px;
+      border: 1px solid #d7e5e1;
+      background: #f9fcfb;
+      min-height: 72px;
+      padding: 10px;
+      display: grid;
+      align-content: center;
+      gap: 3px;
+    }
+
+    .flow-node span {
+      font-size: 0.72rem;
+      color: #59706a;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+    }
+
+    .flow-node strong {
+      font-size: 0.95rem;
+      color: #20352f;
+      font-family: "Space Grotesk", sans-serif;
+    }
+
+    .flow-link {
+      position: relative;
+      height: 5px;
+      border-radius: 999px;
+      background: #dbe8e4;
+      overflow: hidden;
+    }
+
+    .flow-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, var(--teal), var(--sky), var(--brand));
+      transform: translateX(-100%);
+      animation: slide 2.6s linear infinite;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .metric {
+      border-radius: 11px;
+      border: 1px solid #cfddd9;
+      background: #fff;
+      padding: 10px;
+      display: grid;
+      gap: 3px;
+    }
+
+    .metric strong {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.08rem;
+    }
+
+    .metric span {
+      color: #5e6c68;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+    }
+
+    .section {
+      padding: 26px 0;
+    }
+
+    .section-title {
+      max-width: 72ch;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.7rem, 3.1vw, 2.7rem);
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      margin: 0;
+      color: var(--ink-700);
+    }
+
+    .module-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .module-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid #cadad5;
+      background:
+        radial-gradient(circle at 8% -2%, rgba(13, 148, 136, 0.16), transparent 38%),
+        #fff;
+      box-shadow: var(--shadow-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 100%;
+    }
+
+    .module-card.analytics {
+      background:
+        radial-gradient(circle at 8% -2%, rgba(37, 99, 235, 0.16), transparent 38%),
+        #fff;
+    }
+
+    .module-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .module-chip {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 800;
+      background: #e8faf6;
+      color: #0f766e;
+      border: 1px solid #b9ece3;
+    }
+
+    .module-card.analytics .module-chip {
+      background: #edf3ff;
+      color: #1d4ed8;
+      border: 1px solid #cadcff;
+    }
+
+    .module-label {
+      color: #5a716b;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .module-card h3 {
+      font-size: clamp(1.45rem, 2.25vw, 2rem);
+    }
+
+    .module-card p {
+      margin: 0;
+      color: var(--ink-700);
+      font-size: 0.95rem;
+    }
+
+    .tool-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .tool-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      color: #314540;
+      font-size: 0.89rem;
+    }
+
+    .tool-list li::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-top: 6px;
+      flex: 0 0 8px;
+      background: linear-gradient(180deg, #f97316, #ea580c);
+      box-shadow: 0 0 10px rgba(234, 88, 12, 0.32);
+    }
+
+    .module-card.analytics .tool-list li::before {
+      background: linear-gradient(180deg, #3b82f6, #2563eb);
+      box-shadow: 0 0 10px rgba(37, 99, 235, 0.31);
+    }
+
+    .module-visual {
+      margin-top: 2px;
+      border-radius: 14px;
+      border: 1px solid #d4e2dd;
+      background: #f9fcfa;
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .meter {
+      display: grid;
+      gap: 6px;
+    }
+
+    .meter-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #546a64;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .meter-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #deebe7;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #fb923c, #ea580c);
+      transition: width 1.1s cubic-bezier(0.2, 0.85, 0.2, 1);
+    }
+
+    .module-card.analytics .meter-fill {
+      background: linear-gradient(90deg, #60a5fa, #2563eb);
+    }
+
+    .module-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-analytics {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-ghost {
+      background: #fff;
+      border: 1px solid #bed4cd;
+      color: #11655d;
+    }
+
+    .billing-shell {
+      margin-top: 18px;
+      border-radius: 26px;
+      border: 1px solid #c8d8d2;
+      background:
+        radial-gradient(620px 220px at 4% -18%, rgba(234, 88, 12, 0.14), transparent 64%),
+        linear-gradient(170deg, #ffffff 0%, #f5faf8 100%);
+      box-shadow: var(--shadow-lg);
+      padding: 24px;
+    }
+
+    .billing-head {
+      margin-bottom: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .billing-head h2 {
+      font-size: clamp(1.45rem, 2.2vw, 2rem);
+    }
+
+    .billing-head p {
+      margin: 0;
+      color: var(--ink-700);
+      font-size: 0.96rem;
+      max-width: 72ch;
+    }
+
+    .pricing-controls {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .segment {
+      border-radius: 999px;
+      border: 1px solid #ccdbd6;
+      background: #fff;
+      display: inline-flex;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .segment button {
+      border: 0;
+      background: transparent;
+      color: #4e6460;
+      font: inherit;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border-radius: 999px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    .segment button.active {
+      color: #fff;
+      background: linear-gradient(135deg, var(--brand), var(--brand-deep));
+    }
+
+    .api-input {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      border: 1px solid #ccdbd6;
+      background: #fff;
+      padding: 6px 8px 6px 14px;
+    }
+
+    .api-input input {
+      border: 0;
+      outline: 0;
+      font: inherit;
+      color: #223531;
+      min-width: 250px;
+    }
+
+    .api-input button {
+      border: 0;
+      border-radius: 999px;
+      background: #ea580c;
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      padding: 7px 11px;
+      cursor: pointer;
+    }
+
+    .workspace-box {
+      margin-top: 12px;
+      border-radius: 16px;
+      border: 1px solid #cfddd9;
+      background: #fff;
+      padding: 14px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field {
+      display: grid;
+      gap: 4px;
+    }
+
+    .field label {
+      color: #5c716c;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .field input {
+      border: 1px solid #ccdbd6;
+      border-radius: 10px;
+      padding: 10px 11px;
+      font: inherit;
+      color: #223531;
+      background: #fff;
+    }
+
+    .note {
+      margin: 0;
+      color: #657570;
+      font-size: 0.84rem;
+    }
+
+    .alert {
+      margin-top: 8px;
+      border-radius: 10px;
+      border: 1px solid #bfdfd9;
+      background: #ecfaf7;
+      color: #0f766e;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+    }
+
+    .alert.error {
+      border-color: #fecaca;
+      background: #fff1f2;
+      color: #b91c1c;
+    }
+
+    .plans-grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .plan {
+      border-radius: 18px;
+      border: 1px solid #d0ddd8;
+      background: #fff;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      min-height: 100%;
+    }
+
+    .plan.popular {
+      border: 2px solid #0d9488;
+      box-shadow: 0 16px 30px rgba(13, 148, 136, 0.2);
+    }
+
+    .plan-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .plan-title {
+      font-size: 1.26rem;
+    }
+
+    .chip {
+      border-radius: 999px;
+      border: 1px solid #c6dbd5;
+      background: #edf9f6;
+      color: #0f766e;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 6px 10px;
+      white-space: nowrap;
+    }
+
+    .price {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 2rem;
+      line-height: 1;
+      color: #162723;
+    }
+
+    .price small {
+      font-size: 0.94rem;
+      color: var(--ink-500);
+      font-family: "Manrope", sans-serif;
+      margin-left: 3px;
+    }
+
+    .plan-desc {
+      margin: 0;
+      color: #3d524d;
+      font-size: 0.95rem;
+    }
+
+    .feature-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: #30443f;
+    }
+
+    .feature-list li::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-top: 6px;
+      background: linear-gradient(180deg, #fb923c, #0d9488);
+      flex: 0 0 8px;
+    }
+
+    .checkout-form {
+      margin-top: auto;
+      border-top: 1px solid #dbe7e3;
+      padding-top: 12px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .insight-grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .insight-card {
+      border-radius: 16px;
+      border: 1px solid #cbdbd6;
+      background: #fff;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      gap: 8px;
+    }
+
+    .insight-card h4 {
+      font-size: 1rem;
+    }
+
+    .insight-card p {
+      margin: 0;
+      color: #4f6460;
+      font-size: 0.9rem;
+    }
+
+    .footer {
+      margin-top: 20px;
+      border-top: 1px solid #cfddd9;
+      padding: 24px 0 32px;
+      color: #61716c;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 0.8, 0.25, 1), transform 0.7s cubic-bezier(0.22, 0.8, 0.25, 1);
+      transition-delay: var(--delay, 0ms);
+    }
+
+    .reveal[data-anim="left"] {
+      transform: translateX(-28px);
+    }
+
+    .reveal[data-anim="right"] {
+      transform: translateX(28px);
+    }
+
+    .reveal[data-anim="zoom"] {
+      transform: scale(0.95);
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .reveal.show .meter-fill {
+      width: calc(var(--value, 72) * 1%);
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.44);
+      }
+
+      70% {
+        box-shadow: 0 0 0 10px rgba(13, 148, 136, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(13, 148, 136, 0);
+      }
+    }
+
+    @keyframes slide {
+      0% {
+        transform: translateX(-100%);
+      }
+
+      100% {
+        transform: translateX(100%);
+      }
+    }
+
+    @media (max-width: 1120px) {
+      .hero-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .module-grid,
+      .plans-grid,
+      .insight-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .container {
+        width: min(var(--max), calc(100% - 28px));
+      }
+
+      .menu {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 40px;
+      }
+
+      .hero-shell {
+        padding: 22px;
+      }
+
+      .api-input {
+        width: 100%;
+      }
+
+      .api-input input {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .module-actions .btn,
+      .checkout-form .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 7h16M4 12h12M4 17h9"></path>
+          </svg>
+        </span>
+        360data-solutions
+      </a>
+      <nav class="menu" aria-label="Primary">
+        <a href="/index.html">Home</a>
+        <a href="/pricing.html">Pricing</a>
+        <a href="/security.html">Security</a>
+        <a href="/terms.html">Terms</a>
+        <a class="demo-link" href="/index.html#cta">Book a Demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-shell reveal show" data-anim="zoom">
+          <div>
+            <span class="eyebrow">Revenue-Ready SaaS Stack</span>
+            <h1>
+              Two clear modules to <span class="gradient">navigate your toolchain</span> and sell enterprise-grade licenses.
+            </h1>
+            <p>
+              This page is redesigned as a product gateway: users enter the right module from the start,
+              then check out licenses by workspace, seat, and usage without leaving context.
+            </p>
+            <ul class="hero-bullets">
+              <li>Structured around the two current product tracks: Data Processing and Analytics.</li>
+              <li>Built for scroll-driven motion: content reveals progressively to deliver a premium feel.</li>
+              <li>Keeps the existing backend flow for plans, API base, checkout sessions, and payment status.</li>
+            </ul>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#modules">Explore Modules</a>
+              <a class="btn btn-secondary" href="#billing">Open Billing Engine</a>
+            </div>
+          </div>
+
+          <aside class="hero-panel reveal show" data-anim="right" style="--delay:120ms;">
+            <div class="panel-head">
+              <strong>360data-solutions runtime map</strong>
+              <span class="live-pill">Live</span>
+            </div>
+
+            <div class="flow-map">
+              <div class="flow-row">
+                <article class="flow-node">
+                  <span>Ingestion</span>
+                  <strong>42 streams</strong>
+                </article>
+                <article class="flow-node">
+                  <span>Transform</span>
+                  <strong>312 jobs</strong>
+                </article>
+                <article class="flow-node">
+                  <span>Analytics</span>
+                  <strong>68 boards</strong>
+                </article>
+              </div>
+              <div class="flow-link"></div>
+              <div class="metrics">
+                <article class="metric">
+                  <strong>99.2%</strong>
+                  <span>pipeline uptime</span>
+                </article>
+                <article class="metric">
+                  <strong>214ms</strong>
+                  <span>transform latency</span>
+                </article>
+                <article class="metric">
+                  <strong>94.3%</strong>
+                  <span>insight confidence</span>
+                </article>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="modules" class="section">
+      <div class="container">
+        <header class="section-title reveal" data-anim="up">
+          <h2>Two Modules for Fast Navigation to the Right Tools</h2>
+          <p>
+            Teams can jump directly into the right module instead of getting lost in a long menu. This design clearly
+            separates data processing and analytics so the platform runs like a true SaaS product suite.
+          </p>
+        </header>
+
+        <div class="module-grid">
+          <article class="module-card reveal" data-anim="left" style="--delay:60ms;">
+            <div class="module-top">
+              <span class="module-chip">Module 01</span>
+              <span class="module-label">Data Processing</span>
+            </div>
+            <h3>Data Processing Suite</h3>
+            <p>Designed for ingest, transform, validate, orchestration, and end-to-end data quality monitoring.</p>
+            <ul class="tool-list">
+              <li>Connector hub + source sync + schema drift detection</li>
+              <li>Pipeline scheduler, retry orchestration, and dependency graph</li>
+              <li>Data quality checks, anomaly alerting, and operational logs</li>
+            </ul>
+            <div class="module-visual">
+              <div class="meter">
+                <div class="meter-head"><span>Pipeline Stability</span><span>99.2%</span></div>
+                <div class="meter-track"><span class="meter-fill" style="--value:99.2;"></span></div>
+              </div>
+              <div class="meter">
+                <div class="meter-head"><span>Validation Coverage</span><span>96.8%</span></div>
+                <div class="meter-track"><span class="meter-fill" style="--value:96.8;"></span></div>
+              </div>
+            </div>
+            <div class="module-actions">
+              <a class="btn btn-primary" href="/index.html#execution">Open Data Processing Tools</a>
+              <a class="btn btn-ghost" href="/index.html#pipeline">View Pipeline Ops</a>
+            </div>
+          </article>
+
+          <article class="module-card analytics reveal" data-anim="right" style="--delay:120ms;">
+            <div class="module-top">
+              <span class="module-chip">Module 02</span>
+              <span class="module-label">Analytics</span>
+            </div>
+            <h3>Analytics Suite</h3>
+            <p>Designed for semantic modeling, dashboards, KPI tracking, and insight delivery for business leadership.</p>
+            <ul class="tool-list">
+              <li>Semantic layer and reusable metrics for each domain</li>
+              <li>Dashboard studio, governance rules, and team sharing</li>
+              <li>Insight assistant for drill-down, anomaly explanation, and action planning</li>
+            </ul>
+            <div class="module-visual">
+              <div class="meter">
+                <div class="meter-head"><span>Dashboard Adoption</span><span>87%</span></div>
+                <div class="meter-track"><span class="meter-fill" style="--value:87;"></span></div>
+              </div>
+              <div class="meter">
+                <div class="meter-head"><span>Insight Accuracy</span><span>94.3%</span></div>
+                <div class="meter-track"><span class="meter-fill" style="--value:94.3;"></span></div>
+              </div>
+            </div>
+            <div class="module-actions">
+              <a class="btn btn-analytics" href="/index.html#capabilities">Open Analytics Tools</a>
+              <a class="btn btn-ghost" href="/index.html#stories">Open Insight Center</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="billing" class="section">
+      <div class="container">
+        <section class="billing-shell reveal" data-anim="zoom">
+          <div class="billing-head">
+            <h2>Billing & License Engine</h2>
+            <p>
+              Keeps the current checkout flow for selling licenses by workspace, seat, and usage. The new UI simply
+              clarifies the pricing model to support both self-serve and sales-assisted motions.
+            </p>
+          </div>
+
+          <div class="pricing-controls">
+            <div class="segment" id="billing-cycle">
+              <button type="button" class="active" data-cycle="monthly">Monthly</button>
+              <button type="button" data-cycle="annual">Annual (15% off)</button>
+            </div>
+
+            <div class="api-input">
+              <input id="api-base-input" type="text" placeholder="Billing API base URL">
+              <button id="save-api-base" type="button">Save API</button>
+            </div>
+          </div>
+
+          <div class="workspace-box">
+            <div class="field-row">
+              <div class="field">
+                <label for="workspace-id">Workspace ID</label>
+                <input id="workspace-id" type="text" value="demo-workspace-01" placeholder="acme-prod">
+              </div>
+              <div class="field">
+                <label for="billing-email">Billing Email</label>
+                <input id="billing-email" type="email" value="billing@360data-solutions.com" placeholder="billing@company.com">
+              </div>
+            </div>
+            <p class="note">Checkout buttons below call Stripe subscription API for the selected plan.</p>
+            <div id="checkout-alert" class="alert" hidden></div>
+          </div>
+
+          <div class="plans-grid" id="pricing-plans">
+            <article class="plan" data-plan="starter">
+              <div class="plan-top">
+                <h3 class="plan-title">Starter</h3>
+                <span class="chip">Early Teams</span>
+              </div>
+              <div class="price"><span data-price>299</span><small>/month</small></div>
+              <p class="plan-desc">Platform fee + <strong data-seat-fee>25</strong> USD per seat.</p>
+              <ul class="feature-list" data-feature-list></ul>
+              <p class="note">Included usage: <strong data-events>2,000,000</strong> events / month</p>
+              <div class="checkout-form">
+                <button class="btn btn-ghost start-checkout" type="button">Start Starter Checkout</button>
+              </div>
+            </article>
+
+            <article class="plan popular" data-plan="growth">
+              <div class="plan-top">
+                <h3 class="plan-title">Growth</h3>
+                <span class="chip">Most Popular</span>
+              </div>
+              <div class="price"><span data-price>999</span><small>/month</small></div>
+              <p class="plan-desc">Platform fee + <strong data-seat-fee>39</strong> USD per seat.</p>
+              <ul class="feature-list" data-feature-list></ul>
+              <p class="note">Included usage: <strong data-events>10,000,000</strong> events / month</p>
+              <div class="checkout-form">
+                <button class="btn btn-primary start-checkout" type="button">Start Growth Checkout</button>
+              </div>
+            </article>
+
+            <article class="plan" data-plan="enterprise">
+              <div class="plan-top">
+                <h3 class="plan-title">Enterprise</h3>
+                <span class="chip">Regulated Scale</span>
+              </div>
+              <div class="price"><span data-price>3000</span><small>/month</small></div>
+              <p class="plan-desc">Platform fee + <strong data-seat-fee>59</strong> USD per seat.</p>
+              <ul class="feature-list" data-feature-list></ul>
+              <p class="note">Included usage: <strong data-events>50,000,000</strong> events / month</p>
+              <div class="checkout-form">
+                <button class="btn btn-ghost start-checkout" type="button">Start Enterprise Checkout</button>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="insight-grid">
+          <article class="insight-card reveal" data-anim="left">
+            <h4>Packaging clarity</h4>
+            <p>Clearly separates core platform fee, seat fee, and usage overage so sales teams can close faster.</p>
+          </article>
+          <article class="insight-card reveal" data-anim="up" style="--delay:60ms;">
+            <h4>Upgrade path</h4>
+            <p>Customers can move from Starter to Enterprise without changing their data stack architecture.</p>
+          </article>
+          <article class="insight-card reveal" data-anim="up" style="--delay:120ms;">
+            <h4>Dual GTM motion</h4>
+            <p>Supports both self-serve checkout and sales-assisted annual contracts with DPA.</p>
+          </article>
+          <article class="insight-card reveal" data-anim="right" style="--delay:180ms;">
+            <h4>License governance</h4>
+            <p>Workspace-level licensing maintains tool access by product module.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">360data-solutions · Product gateway and SaaS licensing console</div>
+  </footer>
+
+  <script src="/assets/saas.js"></script>
+  <script>
+    const fallbackPlans = {
+      starter: {
+        key: "starter",
+        name: "Starter",
+        platformFeeMonthly: 299,
+        seatFeeMonthly: 25,
+        includedEventsMonthly: 2000000,
+        features: ["1 workspace", "Up to 10 seats", "Core dashboards", "Email support"]
+      },
+      growth: {
+        key: "growth",
+        name: "Growth",
+        platformFeeMonthly: 999,
+        seatFeeMonthly: 39,
+        includedEventsMonthly: 10000000,
+        features: ["5 workspaces", "Up to 50 seats", "Advanced governance", "Automation + alerts"]
+      },
+      enterprise: {
+        key: "enterprise",
+        name: "Enterprise",
+        platformFeeMonthly: 3000,
+        seatFeeMonthly: 59,
+        includedEventsMonthly: 50000000,
+        features: ["Unlimited workspaces", "SAML / SSO", "Audit logs", "Custom contract + DPA"]
+      }
+    };
+
+    const state = {
+      cycle: "monthly",
+      plans: fallbackPlans
+    };
+
+    const apiBaseInput = document.querySelector("#api-base-input");
+    const saveApiButton = document.querySelector("#save-api-base");
+    const alertBox = document.querySelector("#checkout-alert");
+    const workspaceInput = document.querySelector("#workspace-id");
+    const emailInput = document.querySelector("#billing-email");
+
+    function showAlert(text, isError = false) {
+      alertBox.textContent = text;
+      alertBox.hidden = false;
+      alertBox.classList.toggle("error", isError);
+    }
+
+    function hideAlert() {
+      alertBox.hidden = true;
+      alertBox.textContent = "";
+      alertBox.classList.remove("error");
+    }
+
+    function renderPlans() {
+      Object.values(state.plans).forEach((plan) => {
+        const root = document.querySelector(`.plan[data-plan="${plan.key}"]`);
+        if (!root) return;
+
+        const monthly = Number(plan.platformFeeMonthly || 0);
+        const annualEquivalent = Math.round((monthly * 12 * 0.85) / 12);
+        const displayPrice = state.cycle === "annual" ? annualEquivalent : monthly;
+
+        root.querySelector("[data-price]").textContent = SAAS.formatNumber(displayPrice);
+        root.querySelector("[data-seat-fee]").textContent = SAAS.formatNumber(plan.seatFeeMonthly || 0);
+        root.querySelector("[data-events]").textContent = SAAS.formatNumber(plan.includedEventsMonthly || 0);
+        const list = root.querySelector("[data-feature-list]");
+        list.innerHTML = (plan.features || [])
+          .map((feature) => `<li>${SAAS.escapeHtml(feature)}</li>`)
+          .join("");
+      });
+    }
+
+    async function loadPlansFromApi() {
+      try {
+        const data = await SAAS.request("/api/plans");
+        const fromApi = {};
+        (data.plans || []).forEach((plan) => {
+          fromApi[plan.key] = plan;
+        });
+        if (Object.keys(fromApi).length > 0) {
+          state.plans = { ...state.plans, ...fromApi };
+        }
+        renderPlans();
+      } catch (error) {
+        renderPlans();
+        showAlert(`Using local pricing defaults. API unavailable: ${error.message}`, true);
+      }
+    }
+
+    async function startCheckout(planKey) {
+      hideAlert();
+      const workspaceId = workspaceInput.value.trim();
+      const email = emailInput.value.trim();
+      if (!workspaceId || !email) {
+        showAlert("Workspace ID and billing email are required.", true);
+        return;
+      }
+
+      try {
+        const data = await SAAS.request("/api/billing/create-checkout-session", {
+          method: "POST",
+          body: {
+            workspaceId,
+            email,
+            plan: planKey
+          }
+        });
+
+        if (data.url) {
+          window.location.href = data.url;
+          return;
+        }
+
+        showAlert("Checkout URL was not returned by API.", true);
+      } catch (error) {
+        showAlert(`Checkout failed: ${error.message}`, true);
+      }
+    }
+
+    document.querySelectorAll("#billing-cycle button").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll("#billing-cycle button").forEach((item) => {
+          item.classList.remove("active");
+        });
+        button.classList.add("active");
+        state.cycle = button.dataset.cycle;
+        renderPlans();
+      });
+    });
+
+    document.querySelectorAll(".start-checkout").forEach((button) => {
+      button.addEventListener("click", () => {
+        const planKey = button.closest(".plan")?.dataset.plan;
+        if (planKey) {
+          startCheckout(planKey);
+        }
+      });
+    });
+
+    saveApiButton.addEventListener("click", () => {
+      try {
+        SAAS.setApiBase(apiBaseInput.value);
+        showAlert(`API base set to ${SAAS.getApiBase()}`);
+      } catch (error) {
+        showAlert(error.message, true);
+      }
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll(".reveal").forEach((el) => {
+      if (!el.classList.contains("show")) {
+        revealObserver.observe(el);
+      }
+    });
+
+    (function init() {
+      const query = new URLSearchParams(window.location.search);
+      if (query.get("checkout") === "success") {
+        showAlert("Checkout completed successfully. License status will sync via Stripe webhook.");
+      } else if (query.get("checkout") === "cancelled") {
+        showAlert("Checkout was cancelled.", true);
+      }
+
+      apiBaseInput.value = SAAS.getApiBase();
+      renderPlans();
+      loadPlansFromApi();
+    })();
+  </script>
+</body>
+</html>
